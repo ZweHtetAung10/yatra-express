@@ -1,0 +1,38 @@
+package com.yatra.backend.controller;
+
+
+import com.yatra.backend.dto.response.CityResponse;
+import com.yatra.backend.service.CityService;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+@RestController
+@RequestMapping("/api/cities")
+public class CityController {
+    private final CityService cityService;
+
+    public CityController(CityService cityService) {
+        this.cityService = cityService;
+    }
+
+    @GetMapping
+    public List<CityResponse> getAllCities(){
+        return cityService.getAllCities();
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<CityResponse> getCityById(
+            @PathVariable("id") Long id) {
+
+        return ResponseEntity.of(cityService.getCityById(id));
+    }
+
+    @GetMapping("/filter")
+    public List<CityResponse> filterCitiesByRegion(
+            @RequestParam("region") String region) {
+
+        return cityService.filterCitiesByRegion(region);
+    }
+}

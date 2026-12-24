@@ -1,0 +1,30 @@
+# Spring Boot
+backend/target/
+backend/HELP.md
+*.class
+
+# IntelliJ IDEA
+.idea/
+*.iml
+
+# VS Code
+.vscode/
+
+# React
+node_modules/
+frontend/dist/
+frontend/build/
+
+# Environment and Secrets
+.env
+.env.*
+!.env.example
+application-local.properties
+application-secret.properties
+
+# Logs
+*.log
+
+# System Files
+Thumbs.db
+.DS_Store

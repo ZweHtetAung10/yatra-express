@@ -1,0 +1,53 @@
+# ==================================
+# Java / Spring Boot
+# ==================================
+backend/target/
+*.class
+*.jar
+*.war
+
+# Keep Maven Wrapper
+!backend/.mvn/wrapper/maven-wrapper.jar
+
+# ==================================
+# IntelliJ IDEA
+# ==================================
+.idea/
+*.iml
+*.iws
+*.ipr
+
+# ==================================
+# VS Code
+# ==================================
+.vscode/
+
+# ==================================
+# React / Node.js
+# ==================================
+node_modules/
+frontend/dist/
+frontend/build/
+*.tsbuildinfo
+
+# ==================================
+# Environment Variables & Secrets
+# ==================================
+.env
+.env.*
+!.env.example
+application-local.properties
+application-secret.properties
+
+# ==================================
+# Logs
+# ==================================
+*.log
+logs/
+
+# ==================================
+# Operating System
+# ==================================
+.DS_Store
+Thumbs.db
+desktop.ini
