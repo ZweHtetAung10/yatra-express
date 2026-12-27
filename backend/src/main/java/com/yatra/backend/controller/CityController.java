@@ -35,4 +35,27 @@ public class CityController {
 
         return cityService.filterCitiesByRegion(region);
     }
+
+    @GetMapping("/name")
+    public List<CityResponse> filterCitiesByName(
+            @RequestParam("name") String name) {
+
+        return cityService.filterCitiesByName(name);
+    }
+
+
+    @GetMapping("/search")
+    public List<CityResponse> filterCitiesByKeyword(
+            @RequestParam("keyword") String keyword) {
+
+        return cityService.filterCitiesByKeyword(keyword);
+    }
+
+    @GetMapping("/count")
+    public long countCitiesByRegion(
+            @RequestParam("region") String region) {
+
+        return cityService.countCitiesByRegion(region);
+    }
+
 }

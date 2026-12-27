@@ -1,46 +1,75 @@
 package com.yatra.backend.service;
 
 import com.yatra.backend.dto.response.CityResponse;
+import com.yatra.backend.entity.City;
+import com.yatra.backend.repository.CityRepository;
 import org.springframework.stereotype.Service;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
 @Service
 public class CityService {
+
+    private final CityRepository cityRepository;
+
+    /**Constructor**/
+    public CityService(CityRepository cityRepository) {
+        this.cityRepository = cityRepository;
+    }
+
+    /**Get All Cities**/
     public List<CityResponse> getAllCities() {
-        return List.of(
-                new CityResponse(1L, "Yangon", "Yangon Region"),
-                new CityResponse(2L, "Mandalay", "Mandalay Region"),
-                new CityResponse(3L, "Bagan", "Mandalay Region")
+        return cityRepository.findAll()
+                .stream()
+                .map(this::toResponse)
+                .toList();
+    }
+
+    /**Find City By ID**/
+    public Optional<CityResponse> getCityById(Long id) {
+        return cityRepository.findById(id)
+                .map(this::toResponse);
+    }
+
+    /**Find City By Region**/
+    public List<CityResponse> filterCitiesByRegion(String region) {
+        return cityRepository.findByRegionIgnoreCase(region)
+                .stream()
+                .map(this::toResponse)
+                .toList();
+    }
+
+    /**Find City By Name**/
+    public List<CityResponse> filterCitiesByName(String name) {
+        return cityRepository.findByNameIgnoreCase(name)
+                .stream()
+                .map(this::toResponse)
+                .toList();
+    }
+
+    /**Find City By Keyword**/
+    public List<CityResponse> filterCitiesByKeyword(String keyword) {
+        return cityRepository.findByNameContainingIgnoreCase(keyword)
+                .stream()
+                .map(this::toResponse)
+                .toList();
+    }
+
+    /**
+     * Count City By Region
+     **/
+    public long countCitiesByRegion(String region) {
+        return cityRepository.countByRegionIgnoreCase(region);
+    }
+
+
+    /**Mapping From City Entity to City ResponseDTO**/
+    private CityResponse toResponse(City city) {
+        return new CityResponse(
+                city.getId(),
+                city.getName(),
+                city.getRegion()
         );
     }
-
-    public Optional<CityResponse> getCityById(Long id){
-        List<CityResponse> cities = getAllCities();
-
-        for (CityResponse city : cities){
-            if (city.getId().equals(id)){
-                return Optional.of(city);
-            }
-        }
-        return Optional.empty();
-    }
-
-    public List<CityResponse> filterCitiesByRegion(String region) {
-
-        List<CityResponse> cities = getAllCities();
-
-        List<CityResponse> filteredCities = new ArrayList<>();
-
-        for (CityResponse city : cities) {
-
-            if (city.getRegion().equalsIgnoreCase(region)) {
-                filteredCities.add(city);
-            }
-        }
-        return filteredCities;
-    }
-
 }
