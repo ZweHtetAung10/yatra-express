@@ -1,7 +1,9 @@
 package com.yatra.backend.service;
 
+import com.yatra.backend.dto.request.CreateCityRequest;
 import com.yatra.backend.dto.response.CityResponse;
 import com.yatra.backend.entity.City;
+import com.yatra.backend.exception.DuplicateCityException;
 import com.yatra.backend.repository.CityRepository;
 import org.springframework.stereotype.Service;
 
@@ -71,5 +73,26 @@ public class CityService {
                 city.getName(),
                 city.getRegion()
         );
+    }
+
+    /**Create City**/
+    public CityResponse createCity(CreateCityRequest request) {
+
+        String name = request.getName().strip();
+        String region = request.getRegion().strip();
+
+        if (cityRepository.existsByNameIgnoreCaseAndRegionIgnoreCase(
+                name, region)) {
+
+            throw new DuplicateCityException(
+                    "City already exists in this region"
+            );
+        }
+
+        City city = new City(name, region);
+
+        City savedCity = cityRepository.save(city);
+
+        return toResponse(savedCity);
     }
 }

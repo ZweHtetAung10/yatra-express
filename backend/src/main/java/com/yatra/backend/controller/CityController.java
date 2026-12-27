@@ -1,8 +1,11 @@
 package com.yatra.backend.controller;
 
 
+import com.yatra.backend.dto.request.CreateCityRequest;
 import com.yatra.backend.dto.response.CityResponse;
 import com.yatra.backend.service.CityService;
+import jakarta.validation.Valid;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -11,6 +14,7 @@ import java.util.List;
 @RestController
 @RequestMapping("/api/cities")
 public class CityController {
+
     private final CityService cityService;
 
     public CityController(CityService cityService) {
@@ -56,6 +60,15 @@ public class CityController {
             @RequestParam("region") String region) {
 
         return cityService.countCitiesByRegion(region);
+    }
+
+    @PostMapping
+    public ResponseEntity<CityResponse> createCity(
+           @Valid @RequestBody CreateCityRequest request) {
+        CityResponse response = cityService.createCity(request);
+
+        return ResponseEntity.status(HttpStatus.CREATED)
+                .body(response);
     }
 
 }
