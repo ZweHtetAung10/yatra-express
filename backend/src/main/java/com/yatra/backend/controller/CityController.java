@@ -2,6 +2,7 @@ package com.yatra.backend.controller;
 
 
 import com.yatra.backend.dto.request.CreateCityRequest;
+import com.yatra.backend.dto.request.UpdateCityRequest;
 import com.yatra.backend.dto.response.CityResponse;
 import com.yatra.backend.service.CityService;
 import jakarta.validation.Valid;
@@ -69,6 +70,16 @@ public class CityController {
 
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body(response);
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<CityResponse> updateCity(
+            @PathVariable("id") Long id,
+            @Valid @RequestBody UpdateCityRequest request) {
+
+        CityResponse response = cityService.updateCity(id, request);
+
+        return ResponseEntity.ok(response);
     }
 
 }

@@ -19,6 +19,11 @@ public class City {
 
     }
 
+    public void updateDetails(String name, String region) {
+        this.name = name;
+        this.region = region;
+    }
+
     public City(String name, String region) {
         this.name = name;
         this.region = region;

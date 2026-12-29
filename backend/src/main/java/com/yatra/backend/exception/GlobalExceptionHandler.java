@@ -46,4 +46,16 @@ public class GlobalExceptionHandler {
         return ResponseEntity.status(HttpStatus.CONFLICT)
                 .body(response);
     }
+
+    @ExceptionHandler(CityNotFoundException.class)
+    public ResponseEntity<Map<String, Object>> handleCityNotFound(
+            CityNotFoundException ex) {
+
+        Map<String, Object> response = new LinkedHashMap<>();
+        response.put("status", 404);
+        response.put("message", ex.getMessage());
+
+        return ResponseEntity.status(HttpStatus.NOT_FOUND)
+                .body(response);
+    }
 }
