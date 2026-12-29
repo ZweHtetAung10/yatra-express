@@ -99,6 +99,7 @@ public class CityService {
         return toResponse(savedCity);
     }
 
+    /**Update City**/
     @Transactional
     public CityResponse updateCity(Long id, UpdateCityRequest request){
         City city = cityRepository.findById(id)
@@ -118,5 +119,15 @@ public class CityService {
         city.updateDetails(name, region);
 
         return toResponse(city);
+    }
+
+    /**Delete City**/
+    @Transactional
+    public void deleteCity(Long id) {
+
+        City city = cityRepository.findById(id)
+                .orElseThrow(() -> new CityNotFoundException(id));
+
+        cityRepository.delete(city);
     }
 }

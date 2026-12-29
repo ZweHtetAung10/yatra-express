@@ -82,4 +82,13 @@ public class CityController {
         return ResponseEntity.ok(response);
     }
 
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> deleteCity(
+            @PathVariable("id") Long id) {
+
+        cityService.deleteCity(id);
+
+        return ResponseEntity.noContent().build();
+    }
+
 }
