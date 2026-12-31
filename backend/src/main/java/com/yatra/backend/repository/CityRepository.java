@@ -17,4 +17,13 @@ public interface CityRepository extends JpaRepository<City, Long> {
 
     // Task 3
     long countByRegionIgnoreCase(String region);
+
+    boolean existsByNameIgnoreCaseAndRegionIgnoreCase(
+            String name, String region);
+
+    boolean existsByNameIgnoreCaseAndRegionIgnoreCaseAndIdNot(
+            String name,
+            String region,
+            Long id
+    );
 }
